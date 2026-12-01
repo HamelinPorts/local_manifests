@@ -51,6 +51,14 @@
              name="android_kernel_samsung_gta8"
              remote="gta8-hamelin" />
 
+    <!-- LineageOS Samsung common HALs (keymaster, light, ...) used by
+         device.mk / BoardConfig.mk.  Listed in the device
+         lineage.dependencies; pin it here so a plain `repo sync` (and CI,
+         which runs no roomservice) restores it. -->
+    <project path="hardware/samsung"
+             name="LineageOS/android_hardware_samsung"
+             remote="github" />
+
     <!-- Face biometrics AIDL HAL over the Samsung vendor face service
          (BoardConfig.mk include + samsung-face-aidl.mk).  Listed in the
          device lineage.dependencies; pin it here so a plain `repo sync`
