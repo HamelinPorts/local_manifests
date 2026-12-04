@@ -17,7 +17,14 @@
     * Private development repos (vendor blobs, the 6.12 kernel and the
       6.12 graphics stack) are not listed here.  A local, unpublished
       gta8-private.xml next to this file adds them for development
-      checkouts; this file alone syncs every public dependency.
+      checkouts.
+
+    * hardware/samsung is not listed here either: gta8-private.xml pulls
+      a not yet published fork of the LineageOS project.  Its
+      sehradiomanager serves the hwbinder threadpool; upstream serves
+      only the NDK pool, so on gta8's HIDL-only ISehRadio path rild's
+      indications would block forever.  This file alone therefore does
+      not build gta8.
 
     * The wpa_supplicant_8 entry overrides the LineageOS default to
       pull a fork carrying the SPRD vendor SAE protocol
@@ -50,14 +57,6 @@
     <project path="kernel/samsung/gta8"
              name="android_kernel_samsung_gta8"
              remote="gta8-hamelin" />
-
-    <!-- LineageOS Samsung common HALs (keymaster, light, ...) used by
-         device.mk / BoardConfig.mk.  Listed in the device
-         lineage.dependencies; pin it here so a plain `repo sync` (and CI,
-         which runs no roomservice) restores it. -->
-    <project path="hardware/samsung"
-             name="LineageOS/android_hardware_samsung"
-             remote="github" />
 
     <!-- Face biometrics AIDL HAL over the Samsung vendor face service
          (BoardConfig.mk include + samsung-face-aidl.mk).  Listed in the
